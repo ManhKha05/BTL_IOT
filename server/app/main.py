@@ -45,6 +45,37 @@ async def audio_cleanup_worker():
         pass
 
 
+async def tts_startup_worker():
+    """Nạp sẵn Piper (nếu dùng) và tạo cache cho câu cố định, chạy nền để không chặn khởi động."""
+    from app.services.ocr_service import MSG_NO_TEXT
+
+    try:
+        targets = {
+            (settings.TTS_ENGINE.lower(), settings.TTS_VOICE),
+            (settings.OCR_TTS_ENGINE.lower(), settings.OCR_TTS_VOICE),
+        }
+        if any(engine == "piper" for engine, _ in targets):
+            try:
+                await asyncio.to_thread(tts_service.warmup)
+            except Exception as e:
+                logger.error(f"Could not load Piper TTS (will fall back to Edge-TTS/gTTS): {e}")
+        if not (settings.TTS_CACHE_ENABLED and settings.TTS_CACHE_PREWARM):
+            return
+        phrases = [
+            "Trợ lý chưa thể mô tả cảnh phía trước.",
+            MSG_NO_TEXT,
+            # câu cố định của description_service (bộ mô tả template)
+            "Chưa nhận diện rõ trong khung hình.",
+            "Chưa nhận diện rõ điều gì đáng chú ý.",
+            *settings.TTS_CACHE_EXTRA_PHRASES,
+        ]
+        for engine, voice in targets:
+            n = await tts_service.prewarm_cache(phrases, engine=engine, voice=voice)
+            logger.info(f"TTS cache prewarmed: {n}/{len(phrases)} phrases for engine '{engine}'.")
+    except asyncio.CancelledError:
+        pass
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """
@@ -82,12 +113,16 @@ async def lifespan(app: FastAPI):
     except Exception as e:
         logger.error(f"Could not load EasyOCR at startup (will retry on first OCR request): {e}")
 
+    # 1c. TTS offline (Piper): nạp model sẵn + tạo cache câu cố định ở nền
+    tts_warm_task = asyncio.create_task(tts_startup_worker())
+
     async with httpx.AsyncClient(limits=httpx.Limits(keepalive_expiry=60)) as gemini_client:
         app.state.gemini_client = gemini_client
         cleanup_task = asyncio.create_task(audio_cleanup_worker())
         try:
             yield
         finally:
+            tts_warm_task.cancel()
             cleanup_task.cancel()
             try:
                 await cleanup_task

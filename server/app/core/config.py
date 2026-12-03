@@ -88,6 +88,32 @@ class Settings(BaseModel):
     MAX_CONCURRENT_TTS: int = Field(default_factory=lambda: int(os.getenv("MAX_CONCURRENT_TTS", "3")))
     TTS_TIMEOUT_SECONDS: float = Field(default_factory=lambda: float(os.getenv("TTS_TIMEOUT_SECONDS", "12.0")))
 
+    # Offline TTS (Piper, chạy CPU, không cần mạng). Bật bằng TTS_ENGINE=piper / OCR_TTS_ENGINE=piper;
+    # khi Piper lỗi sẽ tự dự phòng Edge-TTS rồi gTTS.
+    # Giọng: chỉ vi_VN-vais1000-medium tương thích espeak-ng mới (2 giọng 25hours/vivos bị mất dấu thanh).
+    # Tải giọng: python -m piper.download_voices vi_VN-vais1000-medium --download-dir models/piper
+    PIPER_VOICE: str = Field(default_factory=lambda: os.getenv("PIPER_VOICE", "vi_VN-vais1000-medium"))
+    PIPER_MODEL_DIR: Path = Field(
+        default_factory=lambda: Path(os.getenv("PIPER_MODEL_DIR", str(PROJECT_ROOT / "models" / "piper")))
+    )
+    # Bitrate MP3 khi nén đầu ra Piper (PCM 22.05 kHz mono -> MPEG-2 Layer III)
+    PIPER_MP3_BITRATE: int = Field(default_factory=lambda: int(os.getenv("PIPER_MP3_BITRATE", "48")))
+
+    # Cache âm thanh theo (engine, giọng, tốc độ, văn bản): câu lặp lại trả ngay, không tổng hợp lại
+    TTS_CACHE_ENABLED: bool = Field(
+        default_factory=lambda: os.getenv("TTS_CACHE_ENABLED", "true").lower() in ("true", "1", "yes")
+    )
+    TTS_CACHE_MAX_ITEMS: int = Field(default_factory=lambda: int(os.getenv("TTS_CACHE_MAX_ITEMS", "500")))
+    # Tạo sẵn cache cho câu cố định lúc khởi động (câu báo lỗi / template); thêm câu riêng, ngăn cách bằng '|'
+    TTS_CACHE_PREWARM: bool = Field(
+        default_factory=lambda: os.getenv("TTS_CACHE_PREWARM", "true").lower() in ("true", "1", "yes")
+    )
+    TTS_CACHE_EXTRA_PHRASES: List[str] = Field(
+        default_factory=lambda: [
+            p.strip() for p in os.getenv("TTS_CACHE_EXTRA_PHRASES", "").split("|") if p.strip()
+        ]
+    )
+
     # Object Prioritization Settings (Assistive Navigation & Scene Description)
     # Note: These weights prioritize relevant navigation cues for voice feedback;
     # they do NOT estimate absolute physical meters and do NOT replace HC-SR04 ultrasonic sensors.
