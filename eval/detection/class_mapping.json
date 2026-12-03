@@ -1,0 +1,78 @@
+{
+  "_doc": [
+    "Bảng ánh xạ lớp dùng cho đánh giá detector (mục IV-B, Bảng VI).",
+    "canonical_classes: lớp đánh giá. Gộp các prompt đồng nghĩa của YOLO-World (25 prompt -> 22 lớp).",
+    "groups: 4 nhóm trong bài báo; P/R/F1 và mAP theo nhóm được tính trên các lớp của nhóm.",
+    "prediction_aliases: tên lớp model trả về -> lớp canonical (prompt YOLO-World, nhãn COCO của YOLOv8n).",
+    "gt_aliases.<dataset>: nhãn gốc của dataset -> lớp canonical; null = không ánh xạ (bỏ, hoặc coi là vùng ignore nếu bật --ignore-unmapped).",
+    "ambiguous: các ánh xạ cần ghi rõ trong bài vì có thể tranh luận; chạy lại với file ánh xạ khác để kiểm tra độ nhạy."
+  ],
+  "canonical_classes": [
+    "person", "motorcycle", "car", "bicycle", "bus", "truck",
+    "trash bin", "traffic cone", "potted plant", "road barrier", "fence", "bollard", "utility pole",
+    "stairs", "door", "crosswalk", "traffic light", "stop sign",
+    "chair", "bench", "dog", "cat"
+  ],
+  "groups": {
+    "person_vehicle": ["person", "motorcycle", "car", "bicycle", "bus", "truck"],
+    "sidewalk_obstacle": ["trash bin", "traffic cone", "potted plant", "road barrier", "fence", "bollard", "utility pole"],
+    "infrastructure_navigation": ["stairs", "door", "crosswalk", "traffic light", "stop sign"],
+    "amenity_animal": ["chair", "bench", "dog", "cat"]
+  },
+  "prediction_aliases": {
+    "person": "person", "motorcycle": "motorcycle", "car": "car", "bicycle": "bicycle", "bus": "bus", "truck": "truck",
+    "trash bin": "trash bin", "garbage bin": "trash bin", "garbage can": "trash bin",
+    "traffic cone": "traffic cone",
+    "potted plant": "potted plant", "flower pot": "potted plant",
+    "road barrier": "road barrier", "fence": "fence", "bollard": "bollard",
+    "utility pole": "utility pole", "electric pole": "utility pole",
+    "stairs": "stairs", "staircase": "stairs", "steps": "stairs",
+    "door": "door", "crosswalk": "crosswalk", "traffic light": "traffic light", "stop sign": "stop sign",
+    "chair": "chair", "bench": "bench", "dog": "dog", "cat": "cat"
+  },
+  "gt_aliases": {
+    "rod": {
+      "Bike": "bicycle",
+      "Building": null,
+      "Car": "car",
+      "Person": "person",
+      "Stairs": "stairs",
+      "Traffic sign": null,
+      "Electrical Pole": "utility pole",
+      "Road": null,
+      "Motorcycle": "motorcycle",
+      "Dustbin": "trash bin",
+      "Dog": "dog",
+      "Manhole": null,
+      "Tree": null,
+      "Guard rail": "road barrier",
+      "Pedestrian crosswalk": "crosswalk",
+      "Truck": "truck",
+      "Bus": "bus",
+      "Bench": "bench",
+      "Traffic Cone": "traffic cone",
+      "Fire hydrant": null,
+      "Traffic Barrel": "traffic cone",
+      "Plant Pot": "potted plant",
+      "Electrical Box": null,
+      "Chair": "chair",
+      "Bicycle Rack": null
+    },
+    "coco": {
+      "person": "person", "bicycle": "bicycle", "car": "car", "motorcycle": "motorcycle",
+      "bus": "bus", "truck": "truck", "traffic light": "traffic light", "stop sign": "stop sign",
+      "bench": "bench", "chair": "chair", "dog": "dog", "cat": "cat", "potted plant": "potted plant"
+    }
+  },
+  "ambiguous": {
+    "rod:Bike": "ROD tách 'Bike' và 'Motorcycle' -> Bike coi là xe đạp.",
+    "rod:Guard rail": "Lan can/rào chắn đường -> road barrier (không phải fence).",
+    "rod:Traffic Barrel": "Thùng phân luồng giao thông -> gộp với traffic cone.",
+    "rod:Traffic sign": "Biển báo nói chung, không chỉ biển STOP -> không ánh xạ.",
+    "pred:steps": "Prompt 'steps' (bậc thềm) gộp vào stairs khi đánh giá, dù production đọc nhãn tiếng Việt khác."
+  },
+  "coco_shared_subset": [
+    "person", "motorcycle", "car", "bicycle", "bus", "truck",
+    "potted plant", "traffic light", "stop sign", "chair", "bench", "dog", "cat"
+  ]
+}
