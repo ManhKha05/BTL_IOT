@@ -1,0 +1,68 @@
+# HN-ChestCam — YOLO dataset config (Ultralytics format)
+# Canonical annotation classes. See annotation_guidelines.md §1.
+path: ../hn_chestcam_v1   # dataset root produced by tools/split_dataset.py
+train: images/train
+val: images/val
+test: images/test
+
+names:
+  0: person
+  1: motorcycle
+  2: car
+  3: bicycle
+  4: bus
+  5: truck
+  6: trash_bin
+  7: traffic_cone
+  8: planter
+  9: road_barrier
+  10: fence
+  11: bollard
+  12: utility_pole
+  13: stairs
+  14: steps
+  15: door
+  16: crosswalk
+  17: traffic_light
+  18: stop_sign
+  19: chair
+  20: bench
+  21: dog
+  22: cat
+  23: other_obstacle   # out-of-vocabulary hazards; excluded from detector metrics
+
+# Detector prompt (VIETNAM_STREET_CLASSES) -> canonical class id.
+prompt_to_class:
+  person: 0
+  motorcycle: 1
+  car: 2
+  bicycle: 3
+  bus: 4
+  truck: 5
+  trash bin: 6
+  traffic cone: 7
+  potted plant: 8
+  flower pot: 8
+  road barrier: 9
+  fence: 10
+  bollard: 11
+  utility pole: 12
+  stairs: 13
+  staircase: 13
+  steps: 14
+  door: 15
+  crosswalk: 16
+  traffic light: 17
+  stop sign: 18
+  chair: 19
+  bench: 20
+  dog: 21
+  cat: 22
+
+# Class groups as in Table VI of the paper.
+groups:
+  people_vehicles: [0, 1, 2, 3, 4, 5]
+  sidewalk_obstacles: [6, 7, 8, 9, 10, 11, 12]
+  structures_navigation: [13, 14, 15, 16, 17, 18]
+  amenities_animals: [19, 20, 21, 22]
+  out_of_vocabulary: [23]

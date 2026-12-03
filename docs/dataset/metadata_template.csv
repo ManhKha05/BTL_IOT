@@ -1,0 +1,2 @@
+image_id,session_id,route_id,time_slot,timestamp_local,operator_id,operator_height_cm,mount_height_cm,pitch_deg,gait,capture_mode,weather,lighting,device_config_id,width,height,bytes,ultrasonic_cm,exclusion_reason
+S01_R03_0007,S01,R03,T1,2027-01-10T07:42:13,A,168,128,-6,normal,interval,sunny,day,1,1600,1200,71234,145,

@@ -1,0 +1,4 @@
+opencv-python>=4.8
+numpy
+# optional, for licence-plate / person detection in anonymize.py (same as server)
+# ultralytics
