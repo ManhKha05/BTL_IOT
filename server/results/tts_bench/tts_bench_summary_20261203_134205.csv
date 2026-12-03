@@ -1,0 +1,13 @@
+﻿engine,function,n,n_fail,n_fallback,median_s,p95_s,mean_s,max_s,n_over_2s,median_rtf,host
+edge,all,60,0,22,10.633,27.594,27.191,926.658,59,2.3739,"Intel64 Family 6 Model 141 Stepping 1, GenuineIntel | 12 logical CPUs | Windows-11-10.0.26300-SP0"
+edge,recognition,30,0,11,10.126,17.018,41.409,926.658,30,2.0769,"Intel64 Family 6 Model 141 Stepping 1, GenuineIntel | 12 logical CPUs | Windows-11-10.0.26300-SP0"
+edge,text_reading,30,0,11,11.57,27.713,12.974,28.562,29,2.5716,"Intel64 Family 6 Model 141 Stepping 1, GenuineIntel | 12 logical CPUs | Windows-11-10.0.26300-SP0"
+gtts,all,60,0,0,0.415,0.675,18.14,1062.468,1,0.0818,"Intel64 Family 6 Model 141 Stepping 1, GenuineIntel | 12 logical CPUs | Windows-11-10.0.26300-SP0"
+gtts,recognition,30,0,0,0.393,0.654,35.81,1062.468,1,0.0734,"Intel64 Family 6 Model 141 Stepping 1, GenuineIntel | 12 logical CPUs | Windows-11-10.0.26300-SP0"
+gtts,text_reading,30,0,0,0.467,0.65,0.471,0.859,0,0.0982,"Intel64 Family 6 Model 141 Stepping 1, GenuineIntel | 12 logical CPUs | Windows-11-10.0.26300-SP0"
+piper,all,60,0,0,0.168,0.353,0.197,0.517,0,0.0621,"Intel64 Family 6 Model 141 Stepping 1, GenuineIntel | 12 logical CPUs | Windows-11-10.0.26300-SP0"
+piper,recognition,30,0,0,0.189,0.369,0.212,0.517,0,0.0607,"Intel64 Family 6 Model 141 Stepping 1, GenuineIntel | 12 logical CPUs | Windows-11-10.0.26300-SP0"
+piper,text_reading,30,0,0,0.148,0.339,0.183,0.448,0,0.0626,"Intel64 Family 6 Model 141 Stepping 1, GenuineIntel | 12 logical CPUs | Windows-11-10.0.26300-SP0"
+piper+cache,all,60,0,0,0.001,0.002,0.001,0.004,0,0.0005,"Intel64 Family 6 Model 141 Stepping 1, GenuineIntel | 12 logical CPUs | Windows-11-10.0.26300-SP0"
+piper+cache,recognition,30,0,0,0.001,0.002,0.001,0.004,0,0.0004,"Intel64 Family 6 Model 141 Stepping 1, GenuineIntel | 12 logical CPUs | Windows-11-10.0.26300-SP0"
+piper+cache,text_reading,30,0,0,0.001,0.002,0.001,0.003,0,0.0005,"Intel64 Family 6 Model 141 Stepping 1, GenuineIntel | 12 logical CPUs | Windows-11-10.0.26300-SP0"

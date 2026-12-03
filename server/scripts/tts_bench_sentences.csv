@@ -1,0 +1,61 @@
+function,text
+recognition,Ngay phía trước có bậc thềm. Bên phải có một xe máy.
+recognition,Ảnh hơi tối, chưa nhìn rõ phía trước.
+recognition,Phía trước có một người đang đi bộ. Bên trái có một chiếc xe máy đang đỗ trên vỉa hè.
+recognition,Ở giữa có một cột điện, hãy đi lệch sang phải. Bên trái có một gánh hàng rong.
+recognition,Bên phải có một người đang đi xe máy. Phía trước có thể có một ổ gà.
+recognition,Ngay phía trước có một chiếc ô tô đang đỗ chắn lối đi. Bên trái còn trống.
+recognition,Phía trước là vạch kẻ đường cho người đi bộ. Bên phải có đèn tín hiệu giao thông.
+recognition,Bên trái có một gốc cây lớn. Ở giữa có hai người đang đứng nói chuyện.
+recognition,Phía trước có một chiếc xe đạp dựng sát tường. Bên phải có một biển quảng cáo đặt trên vỉa hè.
+recognition,Ngay phía trước có một bàn ghế quán nước lấn ra vỉa hè. Bên phải có một người đang ngồi.
+recognition,Bên phải có một con chó. Phía trước có một thùng rác.
+recognition,Ở giữa có một cột biển báo. Bên trái có ba chiếc xe máy đỗ thành hàng.
+recognition,Phía trước có một chiếc xe máy đang đi tới, hãy dừng lại. Bên phải có một người đi bộ.
+recognition,Bên trái có cửa ra vào của một cửa hàng. Ở giữa có một bậc thềm thấp.
+recognition,Ngay phía trước có một hố đào đang sửa đường, có rào chắn màu đỏ trắng.
+recognition,Phía trước có cầu thang đi xuống. Bên phải có tay vịn.
+recognition,Bên trái có một xe đẩy hàng. Phía trước có một người đang dắt xe đạp.
+recognition,Ở giữa có một trụ chắn xe bằng bê tông. Bên phải có lối đi trống.
+recognition,Phía trước có một chiếc xe buýt đang dừng ở trạm. Bên trái có nhiều người đang chờ.
+recognition,Bên phải có một gánh hàng hoa quả. Ngay phía trước có thể có một vũng nước.
+recognition,Phía trước có một cánh cửa kính đang đóng. Bên trái có một chậu cây lớn.
+recognition,Ở giữa có một chiếc ghế nhựa. Bên phải có một người đang bán hàng.
+recognition,Ngay phía trước có một chiếc xe máy đỗ chắn lối, hãy đi vòng sang trái.
+recognition,Bên trái có một bức tường. Phía trước có một ngã rẽ sang phải.
+recognition,Phía trước có hai chiếc xe máy và một người đang đứng cạnh.
+recognition,Bên phải có một cây ATM. Phía trước có cửa vào ngân hàng.
+recognition,Ở giữa có một tấm biển báo công trường. Bên trái có một đống vật liệu xây dựng.
+recognition,Phía trước có một người đang đẩy xe nôi. Bên phải có một cột đèn.
+recognition,Ngay phía trước có một bậc thềm cao khoảng một gang tay. Bên trái có lan can.
+recognition,Bên trái có một chiếc ô tô đang lùi ra. Phía trước có một người đi xe đạp.
+text_reading,Biển hiệu: Bún bò Huế Gia Hân, Bún đậu mẹt.
+text_reading,Biển hiệu: Nhà thuốc Long Châu.
+text_reading,Biển hiệu: Phở Thìn. Phở bò tái lăn.
+text_reading,Biển hiệu: Cà phê Cộng. Mở cửa từ 7 giờ đến 22 giờ.
+text_reading,Biển hiệu: Ngân hàng Vietcombank. ATM.
+text_reading,Biển hiệu: Tiệm cắt tóc nam Hùng.
+text_reading,Biển hiệu: WC nam. WC nữ.
+text_reading,Biển hiệu: Cấm đỗ xe.
+text_reading,Biển hiệu: Lối thoát hiểm.
+text_reading,Biển hiệu: Trạm xe buýt. Tuyến 32, 34, 55.
+text_reading,Biển hiệu: Cửa hàng tiện lợi Circle K. Mở cửa 24 giờ.
+text_reading,Biển hiệu: Học viện Công nghệ Bưu chính Viễn thông.
+text_reading,Biển hiệu: Bánh mì Phượng. Bánh mì pate trứng.
+text_reading,Biển hiệu: Sửa xe máy, vá săm, thay dầu.
+text_reading,Biển hiệu: Quán cơm bình dân. Cơm rang dưa bò.
+text_reading,Nhãn: Sữa tươi tiệt trùng Vinamilk. HSD 12/05/2027. Dung tích 180 ml.
+text_reading,Nhãn: Nước khoáng LaVie. Dung tích 500 ml.
+text_reading,Nhãn: Mì Hảo Hảo tôm chua cay. Khối lượng 75 gam.
+text_reading,Nhãn: Paracetamol 500 mg. NSX 03/2026. HSD 03/2029.
+text_reading,Nhãn: Dầu ăn Neptune. Dung tích 1 lít. HSD 20/08/2027.
+text_reading,Nhãn: Nước mắm Nam Ngư. Dung tích 500 ml. NSX 15/01/2026.
+text_reading,Nhãn: Bánh quy Cosy. Khối lượng 240 gam. HSD 30/11/2027.
+text_reading,Nhãn: Sữa chua TH true Yogurt. HSD 10/12/2026.
+text_reading,Nhãn: Trà xanh Không Độ. Dung tích 455 ml.
+text_reading,Nhãn: Kem đánh răng P/S. Khối lượng 180 gam. HSD 01/2028.
+text_reading,Văn bản: Thông báo. Tòa nhà tạm ngừng cấp nước từ 8 giờ đến 11 giờ sáng thứ Bảy.
+text_reading,Văn bản: Phòng 302. Phòng thí nghiệm IoT.
+text_reading,Văn bản: Vui lòng xếp hàng và giữ khoảng cách.
+text_reading,Không tìm thấy chữ trong khung hình.
+text_reading,Biển hiệu: Có chữ nhưng chưa đọc rõ.

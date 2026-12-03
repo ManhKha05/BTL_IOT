@@ -60,6 +60,8 @@ weights/
 !server/models/
 !models/.gitkeep
 !server/models/.gitkeep
+# Giọng Piper tải về (.onnx + .onnx.json)
+server/models/piper/
 
 # ==============================================================================
 # Runtime Outputs, Temp Files & Logs
