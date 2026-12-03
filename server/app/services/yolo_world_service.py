@@ -17,40 +17,11 @@ YOLO_WORLD_CLASSES: List[str] = list(VIETNAM_STREET_CLASSES)
 YOLO_WORLD_LABELS: Dict[str, str] = dict(VIETNAMESE_LABELS)
 
 YOLO_WORLD_CLASSES_BY_GROUP: Dict[str, List[str]] = {
-    "person_vehicle": [
-        "person",
-        "car",
-        "motorcycle",
-        "bicycle",
-        "bus",
-        "truck"
-    ],
-    "ground_obstacles": [
-        "trash bin",
-        "garbage bin",
-        "utility pole",
-        "bollard",
-        "road barrier",
-        "fence",
-        "traffic cone",
-        "flower pot",
-        "potted plant",
-        "chair",
-        "bench"
-    ],
-    "infrastructure": [
-        "stairs",
-        "door",
-        "curb",
-        "crosswalk",
-        "tree"
-    ],
-    "traffic_animals": [
-        "traffic light",
-        "stop sign",
-        "dog",
-        "cat"
-    ]
+    # Same four groups and order as VIETNAM_STREET_CLASSES (6 + 8 + 7 + 4 = 25 prompts)
+    "person_vehicle": YOLO_WORLD_CLASSES[0:6],
+    "sidewalk_obstacles": YOLO_WORLD_CLASSES[6:14],
+    "structures_navigation": YOLO_WORLD_CLASSES[14:21],
+    "amenities_animals": YOLO_WORLD_CLASSES[21:25],
 }
 
 # Backward compatibility alias

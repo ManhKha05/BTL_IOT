@@ -69,7 +69,7 @@ class Settings(BaseModel):
     API_KEY: str = Field(default_factory=lambda: os.getenv("API_KEY", ""))
 
     GEMINI_API_KEY: SecretStr = Field(default_factory=lambda: SecretStr(os.getenv("GEMINI_API_KEY", "")))
-    SCENE_AI_MODEL: str = Field(default_factory=lambda: os.getenv("SCENE_AI_MODEL", "gemini-3.5-flash-lite"))
+    SCENE_AI_MODEL: str = Field(default_factory=lambda: os.getenv("SCENE_AI_MODEL", "gemini-2.5-flash-lite"))
     SCENE_AI_MEDIA_RESOLUTION: str = Field(
         default_factory=lambda: os.getenv("SCENE_AI_MEDIA_RESOLUTION", "LOW")
     )
@@ -90,7 +90,7 @@ class Settings(BaseModel):
 
     # Object Prioritization Settings (Assistive Navigation & Scene Description)
     # Note: These weights prioritize relevant navigation cues for voice feedback;
-    # they do NOT estimate absolute physical meters and do NOT replace HC-SR04 ultrasonic sensors.
+    # they do NOT estimate absolute physical meters and do NOT replace the HY-SRF05 ultrasonic sensor.
     PRIORITY_WEIGHT_BOTTOM: float = Field(default_factory=lambda: float(os.getenv("PRIORITY_WEIGHT_BOTTOM", "0.35")))
     PRIORITY_WEIGHT_AREA: float = Field(default_factory=lambda: float(os.getenv("PRIORITY_WEIGHT_AREA", "0.20")))
     PRIORITY_WEIGHT_CENTER: float = Field(default_factory=lambda: float(os.getenv("PRIORITY_WEIGHT_CENTER", "0.20")))
@@ -129,7 +129,7 @@ class Settings(BaseModel):
     # Engine nhận dạng chữ: 'auto' (Gemini nếu có GEMINI_API_KEY, lỗi thì EasyOCR), 'gemini', 'easyocr'
     OCR_ENGINE: str = Field(default_factory=lambda: os.getenv("OCR_ENGINE", "auto").strip().lower())
     OCR_GEMINI_MODEL: str = Field(
-        default_factory=lambda: os.getenv("OCR_GEMINI_MODEL", "gemini-3.1-flash-lite")
+        default_factory=lambda: os.getenv("OCR_GEMINI_MODEL", "gemini-2.5-flash-lite")
     )
     OCR_GEMINI_MEDIA_RESOLUTION: str = Field(default_factory=lambda: os.getenv("OCR_GEMINI_MEDIA_RESOLUTION", "MEDIUM"))
     OCR_GEMINI_TIMEOUT_SECONDS: float = Field(
