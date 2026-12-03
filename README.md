@@ -156,7 +156,7 @@ Phản hồi rút gọn:
 
 ### Cách đọc chữ (chức năng 3)
 
-**0. Nhận dạng chữ.** Khi đã điền `GEMINI_API_KEY`, server dùng Gemini (`OCR_GEMINI_MODEL=gemini-3.1-flash-lite`) để đọc chữ. Gemini trả về từng dòng chữ kèm khung, độ rõ và **mức cỡ chữ** do nó nhìn ảnh xếp theo quy tắc ở mục 1. Lý do: khung chữ của Gemini chỉ là ước lượng và xê dịch giữa các lần gọi, nên không dùng để tính tỉ lệ. Đo trên laptop CPU 4 nhân, Gemini mất khoảng 2–5 giây mỗi ảnh, còn EasyOCR mất 12–20 giây. Nếu thiếu khoá, mất mạng, hết hạn mức hoặc quá `OCR_GEMINI_TIMEOUT_SECONDS` (10 giây), server tự chuyển sang EasyOCR. Khi đó mức cỡ chữ được tính theo chiều cao khung. Phản hồi có trường `engine` (`gemini`/`easyocr`) và `engine_error`. Muốn chỉ dùng EasyOCR thì đặt `OCR_ENGINE=easyocr`.
+**0. Nhận dạng chữ.** Khi đã điền `GEMINI_API_KEY`, server dùng Gemini (`OCR_GEMINI_MODEL=gemini-2.5-flash-lite`) để đọc chữ. Gemini trả về từng dòng chữ kèm khung, độ rõ và **mức cỡ chữ** do nó nhìn ảnh xếp theo quy tắc ở mục 1. Lý do: khung chữ của Gemini chỉ là ước lượng và xê dịch giữa các lần gọi, nên không dùng để tính tỉ lệ. Đo trên laptop CPU 4 nhân, Gemini mất khoảng 2–5 giây mỗi ảnh, còn EasyOCR mất 12–20 giây. Nếu thiếu khoá, mất mạng, hết hạn mức hoặc quá `OCR_GEMINI_TIMEOUT_SECONDS` (12 giây), server tự chuyển sang EasyOCR. Khi đó mức cỡ chữ được tính theo chiều cao khung. Phản hồi có trường `engine` (`gemini`/`easyocr`) và `engine_error`. Muốn chỉ dùng EasyOCR thì đặt `OCR_ENGINE=easyocr`.
 
 **1. Ba mức cỡ chữ.** Cỡ chữ là chiều cao của chữ, so với dòng chữ lớn nhất trong ảnh:
 
@@ -186,7 +186,7 @@ Luồng trên ESP32-CAM: chụp ảnh → `POST` tới endpoint tương ứng v�
 
 ### Trợ lý mô tả cảnh cho Single Click
 
-Tạo khóa trong [Google AI Studio](https://aistudio.google.com/app/apikey), điền `GEMINI_API_KEY` trong `server/.env` rồi khởi động lại server. Mặc định `SCENE_AI_MODEL=gemini-3.5-flash-lite` và thời gian chờ là 12 giây (`SCENE_AI_TIMEOUT_SECONDS`). Server gửi ảnh JPEG đã thu nhỏ cùng gợi ý YOLO tới Gemini. Dùng khóa thuộc dự án Free Tier để chạy trong [hạn mức miễn phí của Google](https://ai.google.dev/gemini-api/docs/pricing#gemini-3.5-flash-lite).
+Tạo khóa trong [Google AI Studio](https://aistudio.google.com/app/apikey), điền `GEMINI_API_KEY` trong `server/.env` rồi khởi động lại server. Mặc định `SCENE_AI_MODEL=gemini-2.5-flash-lite` và thời gian chờ là 12 giây (`SCENE_AI_TIMEOUT_SECONDS`). Server gửi ảnh JPEG đã thu nhỏ cùng gợi ý YOLO tới Gemini. Dùng khóa thuộc dự án Free Tier để chạy trong [hạn mức miễn phí của Google](https://ai.google.dev/gemini-api/docs/pricing#gemini-2.5-flash-lite).
 
 Khi chạy trên mạng dùng chung, có thể giới hạn thiết bị được gọi API bằng `API_KEY` và header `X-API-Key` trên ESP32-CAM.
 

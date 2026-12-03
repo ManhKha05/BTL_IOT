@@ -207,7 +207,7 @@ class ObjectDetectionService:
 
         try:
             self.model = YOLOWorld(str(model_path))
-            # Cache the 22 Vietnamese street classes into the model's text encoder
+            # Cache the 25 Vietnamese street classes into the model's text encoder
             self.model.set_classes(self.classes)
 
             # Warm-up model with a dummy inference to avoid cold-start latency on first ESP32 request

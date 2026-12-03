@@ -15,64 +15,52 @@ from typing import Dict, List, Optional, Set, Tuple
 from app.core.config import settings
 from app.schemas.response import DetectedObject, PositionEnum
 
-# Hazard and navigation relevance weights for pedestrian walking assistance:
-# - High relevance (1.0): people, vehicles, tripping hazards, stairs, doors
-# - Moderate relevance (0.75 - 0.90): animals, larger furniture, poles
-# - Lower relevance (0.40 - 0.50): handheld/small static items (unless right in front)
+# Class hazard factor rho_c for the 25 YOLO-World prompts in VIETNAM_STREET_CLASSES
+# (object_detection_service.py). Values are the ones used to produce the paper's results;
+# entries for classes the detector can never emit were removed (no behaviour change).
+# Any label missing from this table falls back to DEFAULT_CLASS_HAZARD_WEIGHT.
+DEFAULT_CLASS_HAZARD_WEIGHT = 0.70
+
 CLASS_HAZARD_WEIGHTS: Dict[str, float] = {
-    # High priority: Moving entities & direct travel hazards
+    # 1. People & vehicles
     "person": 1.0,
-    "bicycle": 1.0,
-    "car": 1.0,
     "motorcycle": 1.0,
+    "car": 1.0,
+    "bicycle": 1.0,
     "bus": 1.0,
     "truck": 1.0,
-    "train": 1.0,
-    "dog": 1.0,
-    "horse": 0.95,
-    "cow": 0.95,
-    
-    # Path obstacles & navigation landmarks
+
+    # 2. Sidewalk obstacles
+    "trash bin": 0.95,
+    "traffic cone": 0.90,
+    "potted plant": 0.75,
+    "flower pot": 0.80,
+    "road barrier": 1.0,
+    "fence": DEFAULT_CLASS_HAZARD_WEIGHT,  # was implicit (not in the table) -> default 0.70
+    "bollard": 0.95,
+    "utility pole": 1.0,
+
+    # 3. Structures & navigation
     "stairs": 1.0,
     "staircase": 1.0,
     "steps": 0.95,
     "door": 1.0,
-    "pole": 1.0,
-    "utility pole": 1.0,
+    "crosswalk": 1.0,
     "traffic light": 0.95,
     "stop sign": 0.95,
-    "fire hydrant": 0.95,
-    "crosswalk": 1.0,
-    "road barrier": 1.0,
-    "trash bin": 0.95,
-    "garbage bin": 0.95,
-    "bollard": 0.95,
-    "traffic cone": 0.90,
-    "curb": 0.85,
-    "flower pot": 0.80,
-    "chair": 0.90,  # tripping obstacle on sidewalk/indoor
+
+    # 4. Amenities & animals
+    "chair": 0.90,
     "bench": 0.85,
-    
-    # Animals & larger furniture
+    "dog": 1.0,
     "cat": 0.85,
-    "couch": 0.80,
-    "bed": 0.75,
-    "dining table": 0.75,
-    "potted plant": 0.75,
-    "toilet": 0.75,
-    
-    # Handheld / small static accessories (less critical for walking)
-    "backpack": 0.50,
-    "umbrella": 0.55,
-    "handbag": 0.50,
-    "suitcase": 0.70,
-    "bottle": 0.45,
-    "cup": 0.45,
-    "cell phone": 0.40,
-    "laptop": 0.45,
-    "tv": 0.60,
-    "book": 0.40,
 }
+
+
+# Ground-level classes kept as a second object when they sit low in the walking corridor
+# (see select_top_candidates). Names must match detector labels: the old set used "pole",
+# which never matched the detector label "utility pole".
+TRIPPING_HAZARD_CLASSES: Set[str] = {"chair", "dog", "cat", "stairs", "utility pole", "stop sign"}
 
 
 def calculate_priority_score(
@@ -88,7 +76,7 @@ def calculate_priority_score(
     LƯU Ý AN TOÀN:
     Điểm số này phục vụ lựa chọn vật thể nổi bật nhất để tạo câu mô tả ngữ cảnh trực quan (scene description)
     bằng giọng nói, KHÔNG coi bounding box/y2 là khoảng cách vật lý tuyệt đối và KHÔNG thay thế
-    cảm biến siêu âm HC-SR04 đo khoảng cách thực tế để cảnh báo va chạm.
+    cảm biến siêu âm HY-SRF05 đo khoảng cách thực tế để cảnh báo va chạm.
     
     Features:
     1. Ground proximity (Perspective y2/H): Objects near or above horizon (y2 <= 0.40H) have minimal
@@ -141,7 +129,7 @@ def calculate_priority_score(
     base_score = (wb * s_bottom) + (wa * s_area) + (wc * s_center) + (wf * s_conf) + (wk * s_corridor)
 
     # 7. Class hazard / relevance factor
-    class_weight = CLASS_HAZARD_WEIGHTS.get(label.lower(), 0.70)
+    class_weight = CLASS_HAZARD_WEIGHTS.get(label.lower(), DEFAULT_CLASS_HAZARD_WEIGHT)
 
     # 8. Edge clipping penalty (lateral edges: objects cut off entering/exiting field of view)
     edge_margin_x = max(3, int(w * 0.025))
@@ -270,9 +258,7 @@ class ObjectPrioritizationService:
             # Check if this candidate is an urgent ground obstacle directly in the walking corridor
             is_in_corridor = (W * 0.33 <= c_cx <= W * 0.67)
             is_ground_obstacle = (c_y2 >= urgent_hazard_y2) and is_in_corridor
-            # Obstacle categories with tripping risk
-            tripping_classes = {"chair", "dog", "cat", "stairs", "pole", "stop sign", "fire hydrant", "suitcase"}
-            is_tripping_hazard = bool(cand_labels & tripping_classes)
+            is_tripping_hazard = bool(cand_labels & TRIPPING_HAZARD_CLASSES)
 
             # Exception: An urgent ground-level path obstacle directly in the walking path
             # is always retained to protect the wearer from collision / tripping
