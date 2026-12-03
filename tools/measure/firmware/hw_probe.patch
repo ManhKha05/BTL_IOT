@@ -1,0 +1,219 @@
+--- a/ESP32_CAM_AI_Button_Detect_OCR.ino
++++ b/ESP32_CAM_AI_Button_Detect_OCR.ino
+@@ -11,6 +11,11 @@
+ #include "AudioGeneratorMP3.h"
+ #include "AudioOutputI2S.h"
+ 
++// ---- Do dac phan cung (tools/measure/firmware/hw_probe.h) ----
++// Bo comment dong duoi de bat instrument; xem docs/measurement/.
++// #define PROBE_ENABLE 1
++#include "hw_probe.h"
++
+ // ==========================================
+ // 1. CONFIG
+ // ==========================================
+@@ -85,6 +90,7 @@
+     i = (i + 1) % 3;
+     int m = median3(h[0], h[1], h[2]);
+     g_distanceCm = (m > MAX_DIST_CM) ? -1 : m;
++    PROBE_WARN_DECISION(g_distanceCm, ALERT_FAR_CM);
+     vTaskDelayUntil(&last, pdMS_TO_TICKS(SCAN_PERIOD_MS));
+   }
+ }
+@@ -351,16 +357,19 @@
+ 
+   cleanupAudio();
+ 
++  PROBE_STAGE("audio_open_start");
+   audioFile = new AudioFileSourceHTTPStream(
+     url.c_str()
+   );
+ 
+   if (!audioFile || !audioFile->isOpen()) {
+     Serial.println("[AUDIO] Cannot open MP3");
++    PROBE_STAGE_X("fail", "at=audio_open");
+     cleanupAudio();
+     return false;
+   }
+ 
++  PROBE_STAGE("audio_open_done");
+   audioBuffer = new AudioFileSourceBuffer(
+     audioFile, 16384
+   );
+@@ -395,6 +404,8 @@
+   }
+ 
+   Serial.println("[AUDIO] Playing...");
++  PROBE_STAGE("mp3_begin_done");
++  bool probeFirstLoop = true;
+ 
+   unsigned long start = millis();
+   bool timedOut = false;
+@@ -404,6 +415,10 @@
+       mp3->stop();
+       break;
+     }
++    if (probeFirstLoop) {
++      probeFirstLoop = false;
++      PROBE_STAGE("play_start");  // khung MP3 dau tien da day vao I2S
++    }
+ 
+     // Safety timeout: 60 seconds
+     if (millis() - start > 60000) {
+@@ -416,6 +431,7 @@
+     delay(1);
+   }
+ 
++  PROBE_STAGE_KV("play_end", "timeout", timedOut ? 1 : 0);
+   cleanupAudio();
+ 
+   Serial.println(timedOut ? "[AUDIO] Timeout/failed" : "[AUDIO] Decoder stopped");
+@@ -439,6 +455,7 @@
+     return false;
+   }
+ 
++  PROBE_STAGE("capture_start");
+   Serial.println("[CAMERA] Capturing...");
+ 
+   // Cho auto-exposure/white-balance on dinh sau khi camera duoc khoi tao.
+@@ -449,7 +466,9 @@
+     delay(120);
+   }
+ 
++  PROBE_STAGE("warmup_done");
+   camera_fb_t* fb = esp_camera_fb_get();
++  PROBE_STAGE_KV("capture_done", "bytes", fb ? fb->len : 0);
+ 
+   if (fb == nullptr) {
+     description = "Camera capture failed";
+@@ -483,7 +502,12 @@
+     );
+   }
+ 
++#if PROBE_ENABLE
++  http.addHeader("X-Req-Id", PROBE_REQ_ID());
++#endif
++
+   Serial.println("[HTTP] POST " + url);
++  PROBE_STAGE("post_start");
+ 
+   // Gui raw binary JPEG, khong multipart
+   int statusCode = http.POST(
+@@ -491,6 +515,8 @@
+     fb->len
+   );
+ 
++  PROBE_STAGE_KV("post_status", "code", statusCode);
++
+   // Tra buffer anh ve camera driver
+   esp_camera_fb_return(fb);
+ 
+@@ -511,6 +537,7 @@
+   // Doc JSON tu server
+   String response = http.getString();
+   http.end();
++  PROBE_STAGE_KV("resp_done", "bytes", response.length());
+ 
+   JsonDocument doc;
+ 
+@@ -523,6 +550,7 @@
+     return false;
+   }
+ 
++  PROBE_STAGE("json_done");
+   bool success = doc["success"] | false;
+   String audioUrl =
+       doc["audio_url"].as<String>();
+@@ -571,12 +599,14 @@
+   }
+   cameraReady = false;
+   delay(100);
++  PROBE_STAGE("cam_deinit_done");
+ 
+   bool audioOK = playMP3(fullAudioUrl);
+ 
+   // Restore camera for the next Web request.
+   Serial.println("[CAMERA] Reinitializing after audio...");
+   cameraReady = initCamera();
++  PROBE_STAGE("cam_reinit_done");
+   if (!cameraReady) {
+     description = "Camera reinitialization failed";
+     return false;
+@@ -610,8 +640,11 @@
+ 
+   busy = true;
+   Serial.printf("[BUTTON] Mode: %s\n", mode);
++  PROBE_NEW_REQ();
++  PROBE_STAGE_X("trigger", endpoint);
+   String description;
+   bool ok = captureAndProcess(String(endpoint), description);
++  PROBE_STAGE_KV("done", "ok", ok ? 1 : 0);
+   Serial.printf("[BUTTON] %s: %s\n", ok ? "DONE" : "FAILED", description.c_str());
+   busy = false;
+ }
+@@ -634,10 +667,12 @@
+       buttonPressedAt = now;
+       buttonLongHandled = false;
+       Serial.println("[BUTTON] Pressed");
++      PROBE_STAGE_KV("btn_press", "raw_ms", buttonRawChangedAt);
+     } else {
+       // Short press starts on RELEASE, not immediately on press.
+       if (!buttonLongHandled) {
+         Serial.println("[BUTTON] Short press -> object detection");
++        PROBE_STAGE_KV("btn_release", "raw_ms", buttonRawChangedAt);
+         runButtonAI("detect", "/api/process/detect");
+       } else {
+         Serial.println("[BUTTON] Released after long press");
+@@ -804,10 +839,13 @@
+ 
+   busy = true;
+ 
++  PROBE_NEW_REQ();
++  PROBE_STAGE_X("trigger", endpoint.c_str());
+   String description;
+   bool success = captureAndProcess(
+     endpoint, description
+   );
++  PROBE_STAGE_KV("done", "ok", success ? 1 : 0);
+ 
+   busy = false;
+ 
+@@ -843,7 +881,10 @@
+   pinMode(BUTTON_PIN, INPUT_PULLUP);
+   Serial.println("[BUTTON] GPIO16 ready (short=detect, hold 1.5s=OCR)");
+ 
++  PROBE_MARKER_INIT();
++#if !PROBE_DISABLE_SENSOR
+   initObstacleWarning();  // Tasks continue even if camera or Wi-Fi fails.
++#endif
+ 
+   cameraReady = initCamera();
+ 
+@@ -852,9 +893,14 @@
+     return;
+   }
+ 
++#if PROBE_DISABLE_WIFI
++  WiFi.mode(WIFI_OFF);
++  Serial.println("[PROBE] Wi-Fi disabled for power measurement");
++#else
+   if (!connectWiFi()) {
+     Serial.println("[ERROR] WiFi failed. Sensor warnings remain active.");
+   }
++#endif
+ 
+   webServer.on(
+     "/",
+@@ -880,6 +926,12 @@
+ // ==========================================
+ void loop() {
+   handlePhysicalButton();
++  PROBE_HEARTBEAT(g_distanceCm);
++  if (PROBE_AUTO_QUERY_DUE()) {
++    runButtonAI(PROBE_AUTO_MODE,
++                strcmp(PROBE_AUTO_MODE, "ocr") == 0 ? "/api/process/ocr"
++                                                    : "/api/process/detect");
++  }
+   webServer.handleClient();
+   static uint32_t lastSensorLog = 0;
+   if (millis() - lastSensorLog >= 1000) {

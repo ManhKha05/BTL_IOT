@@ -24,6 +24,7 @@ from app.api.process import router as process_router
 from app.api.tts import router as tts_router
 from app.core.config import settings
 from app.core.logging import logger
+from app.core.timing import TimingMiddleware
 from app.schemas.response import HealthResponse
 from app.services.ocr_service import ocr_service
 from app.services.tts_service import tts_service
@@ -157,6 +158,9 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# Ghi mốc thời gian từng request cho đo end-to-end (bật bằng TIMING_LOG=1, xem docs/measurement/)
+app.add_middleware(TimingMiddleware)
 
 # Mount data directory for serving ESP32 photos and audio
 # (tạo thư mục trước khi mount: StaticFiles báo lỗi nếu thư mục chưa tồn tại trên máy mới clone)

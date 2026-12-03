@@ -12,6 +12,7 @@ from fastapi import APIRouter, Depends, File, HTTPException, Query, Request, Upl
 from app.api.detect import extract_image_bytes, verify_api_key
 from app.core.config import settings
 from app.core.logging import logger
+from app.core import timing
 from app.schemas.ocr import OCRResponse, OCRTextLine, ProcessOCRResponse
 from app.schemas.response import ErrorResponse
 from app.services.ocr_service import OCRResult, draw_ocr_annotations, ocr_service
@@ -52,6 +53,7 @@ async def _run_ocr(
     validate_image_bytes(image_bytes, settings.MAX_IMAGE_SIZE_BYTES)
     img_rgb = decode_image(image_bytes)
     h, w, _ = img_rgb.shape
+    timing.mark("decoded")
 
     try:
         result = await ocr_service.read(
@@ -69,6 +71,8 @@ async def _run_ocr(
         logger.error(f"Error during OCR: {e}", exc_info=True)
         raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=f"Lỗi trong quá trình OCR: {e}")
 
+    timing.mark("ocr_done")
+    timing.note(ocr_engine=result.engine, ocr_engine_error=result.engine_error)
     debug_image_url: Optional[str] = None
     should_save = save_debug if save_debug is not None else settings.SAVE_DEBUG_IMAGES
     if should_save:
@@ -180,6 +184,8 @@ async def process_ocr_endpoint(
     if audio_error:
         logger.warning(f"TTS failed for OCR description '{result.description}': {audio_error}")
 
+    timing.mark("tts_done")
+    timing.note(audio_id=audio_id, audio_error=audio_error)
     total_ms = round((time.perf_counter() - total_start) * 1000.0, 2)
     logger.info(
         f"Process OCR completed: {len(result.lines)} lines | OCR: {result.inference_time_ms:.1f}ms | "

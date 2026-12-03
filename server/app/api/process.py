@@ -15,6 +15,7 @@ from pathlib import Path
 from app.api.detect import extract_image_bytes, verify_api_key
 from app.core.config import settings
 from app.core.logging import logger
+from app.core import timing
 from app.schemas.response import ErrorResponse
 from app.schemas.tts import ProcessDetectResponse
 from app.services.scene_assistant_service import SceneAssistantError, describe_scene
@@ -76,6 +77,7 @@ async def process_detect_endpoint(
     # 2. Giải mã ảnh sang mảng NumPy RGB
     img_rgb = decode_image(image_bytes)
     h, w, _ = img_rgb.shape
+    timing.mark("decoded")
 
     # 3. Chạy nhận diện bằng mô hình chuẩn production (YOLO-World Small)
     engine_name = Path(settings.YOLO_MODEL_PATH).stem
@@ -92,6 +94,7 @@ async def process_detect_endpoint(
             detail=f"Lỗi trong quá trình suy luận mô hình AI ({engine_name}): {str(e)}"
         )
 
+    timing.mark("yolo_done")
     objects = analysis.all_objects
     description_error: Optional[str] = None
     mentioned_ids: set[int] = set()
@@ -104,6 +107,8 @@ async def process_detect_endpoint(
         description = "Trợ lý chưa thể mô tả cảnh phía trước."
         logger.warning("Scene assistant unavailable: %s", description_error)
 
+    timing.mark("scene_done")
+    timing.note(scene_error=description_error)
     for index, obj in enumerate(objects):
         obj.is_spoken = index in mentioned_ids
     spoken_objects = [obj for obj in objects if obj.is_spoken]
@@ -138,6 +143,8 @@ async def process_detect_endpoint(
         audio_error = str(exc)
         logger.warning("TTS synthesis failed: %s", audio_error)
 
+    timing.mark("tts_done")
+    timing.note(audio_id=audio_id, audio_error=audio_error)
     total_time_ms = (time.perf_counter() - total_start_time) * 1000.0
 
     logger.info(
