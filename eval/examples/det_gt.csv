@@ -1,0 +1,6 @@
+image_id,class,x1,y1,x2,y2
+img1,person,10,10,50,100
+img1,motorcycle,60,40,120,100
+img1,stairs,0,150,200,200
+img2,potted plant,30,30,60,80
+img2,dog,100,100,140,140
