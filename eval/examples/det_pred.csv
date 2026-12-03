@@ -1,0 +1,7 @@
+image_id,class,score,x1,y1,x2,y2
+img1,person,0.91,12,12,52,98
+img1,motorcycle,0.80,62,42,118,101
+img1,steps,0.09,5,152,195,199
+img1,car,0.40,150,10,190,40
+img2,flower pot,0.55,31,29,61,79
+img2,cat,0.36,100,100,140,140

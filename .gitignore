@@ -85,3 +85,6 @@ server/debug_images/
 Thumbs.db
 .vscode/
 .idea/
+
+# Firmware secrets
+firmware/**/secrets.h

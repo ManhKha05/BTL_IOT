@@ -1,0 +1,9 @@
+id,context,model,reference,hypothesis,status,fallback_hypothesis
+s01,signs,gemini,Phở Hà Nội,Phở Hà Nội,ok,
+s02,signs,gemini,Cửa hàng Tiện lợi,Cửa hang Tiện lợi,ok,
+s03,signs,gemini,Nhà thuốc Long Châu,,fallback,Nha thuoc Long Chau
+s01,signs,easyocr,Phở Hà Nội,Pho Ha Noi,ok,
+s02,signs,easyocr,Cửa hàng Tiện lợi,Cửa hàng Tiện lợi,ok,
+s03,signs,easyocr,Nhà thuốc Long Châu,Nha thuoc Long Chau,ok,
+l01,labels,gemini,Sữa tươi,Sữa tươi,ok,
+l02,labels,gemini,Nước mắm,Nước  mắm ,ok,

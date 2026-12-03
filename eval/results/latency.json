@@ -1,0 +1,76 @@
+{
+  "params": {
+    "distances": [
+      30,
+      80,
+      120
+    ],
+    "trials": 20000,
+    "seed": 42,
+    "ts": 60.0,
+    "t_echo": 25.0,
+    "tb": 20.0,
+    "sound_speed": 343.0,
+    "tick_ms": 0.0,
+    "phase_res_ms": 1.0,
+    "overhead_ms": 0.0,
+    "out": "eval/results/latency",
+    "no_trials_csv": true
+  },
+  "theoretical_bound_ms": 165.0,
+  "summary": [
+    {
+      "distance_cm": 30,
+      "trials": 20000,
+      "mean_ms": 100.9938,
+      "mean_ci95_low": 100.74193358273725,
+      "mean_ci95_high": 101.24566641726274,
+      "sd_ms": 18.173441103984683,
+      "median_ms": 101.0,
+      "p95_ms": 130.0,
+      "p99_ms": 136.0,
+      "max_ms": 140.0,
+      "min_ms": 62.0,
+      "analytic_mean_ms": 101.74927113702624
+    },
+    {
+      "distance_cm": 80,
+      "trials": 20000,
+      "mean_ms": 104.0606,
+      "mean_ci95_low": 103.80938585188723,
+      "mean_ci95_high": 104.31181414811276,
+      "sd_ms": 18.126376572277206,
+      "median_ms": 104.0,
+      "p95_ms": 133.0,
+      "p99_ms": 139.0,
+      "max_ms": 143.0,
+      "min_ms": 65.0,
+      "analytic_mean_ms": 104.66472303206997
+    },
+    {
+      "distance_cm": 120,
+      "trials": 20000,
+      "mean_ms": 105.86825,
+      "mean_ci95_low": 105.61483651092094,
+      "mean_ci95_high": 106.12166348907907,
+      "sd_ms": 18.28507019230443,
+      "median_ms": 106.0,
+      "p95_ms": 135.0,
+      "p99_ms": 141.0,
+      "max_ms": 145.0,
+      "min_ms": 67.0,
+      "analytic_mean_ms": 106.99708454810495
+    }
+  ],
+  "overall_max_ms": 145.0,
+  "paper": {
+    "mean_ms": {
+      "30": 100.9,
+      "80": 103.9,
+      "120": 105.9
+    },
+    "p95_ms": "130-135",
+    "max_ms": 145,
+    "bound_ms": 165
+  }
+}

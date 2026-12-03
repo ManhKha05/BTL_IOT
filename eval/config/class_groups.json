@@ -1,0 +1,21 @@
+{
+  "_comment": "25 YOLO-World classes (server/app/services/object_detection_service.py: VIETNAM_STREET_CLASSES) mapped to the 4 class groups of paper Table VI. 'synonyms' maps dataset/model aliases to a canonical class before matching.",
+  "groups": {
+    "people_vehicles": ["person", "motorcycle", "car", "bicycle", "bus", "truck"],
+    "sidewalk_obstacles": ["trash bin", "traffic cone", "potted plant", "flower pot", "road barrier", "fence", "bollard", "utility pole"],
+    "structures_navigation": ["stairs", "staircase", "steps", "door", "crosswalk", "traffic light", "stop sign"],
+    "amenities_animals": ["chair", "bench", "dog", "cat"]
+  },
+  "synonyms": {
+    "people": "person",
+    "pedestrian": "person",
+    "motorbike": "motorcycle",
+    "staircase": "stairs",
+    "steps": "stairs",
+    "flower pot": "potted plant",
+    "planter": "potted plant",
+    "garbage bin": "trash bin",
+    "trash can": "trash bin",
+    "guardrail": "road barrier"
+  }
+}
